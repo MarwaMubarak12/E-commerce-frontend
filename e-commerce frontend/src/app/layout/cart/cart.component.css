@@ -1,0 +1,25 @@
+.container {
+  min-height: 70vh;
+}
+
+.card {
+  transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.img-fluid {
+  max-height: 100px;
+  object-fit: contain;
+}
+
+.sticky-top {
+  z-index: 100;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.35em 0.65em;
+}

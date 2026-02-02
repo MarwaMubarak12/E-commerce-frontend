@@ -1,0 +1,84 @@
+<div class="container my-5">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="list-group shadow-sm rounded-4 overflow-hidden">
+        <button class="list-group-item list-group-item-action active p-3" (click)="section = 'profile'">
+          <i class="bi bi-person me-2"></i> Personal Info
+        </button>
+        <button class="list-group-item list-group-item-action p-3" (click)="section = 'orders'">
+          <i class="bi bi-bag-check me-2"></i> My Orders
+        </button>
+        <button class="list-group-item list-group-item-action p-3" (click)="section = 'addresses'">
+          <i class="bi bi-geo-alt me-2"></i> Manage Addresses
+        </button>
+      </div>
+    </div>
+
+    <div class="col-md-9">
+      <div class="card border-0 shadow-sm p-4 rounded-4">
+        
+        <div *ngIf="section === 'profile'">
+          <h4 class="fw-bold mb-4">Personal Information</h4>
+          <div class="mb-3">
+            <label class="small text-muted">Full Name</label>
+            <input type="text" class="form-control" [value]="currentUser.fullName">
+          </div>
+          <div class="mb-3">
+            <label class="small text-muted">Email / Mobile</label>
+            <input type="text" class="form-control" [value]="currentUser.identifier" disabled>
+          </div>
+          <hr>
+          <h6 class="fw-bold">Change Password</h6>
+          <input type="password" class="form-control mb-2" placeholder="New Password">
+          <button class="btn btn-sm btn-primary">Update Password</button>
+        </div>
+
+        <div *ngIf="section === 'addresses'">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold">My Addresses</h4>
+            <button class="btn btn-outline-primary btn-sm" (click)="showAddressForm = !showAddressForm">+ Add New</button>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6" *ngFor="let addr of addresses; let i = index">
+              <div class="card p-3 border shadow-sm" [class.border-primary]="addr.isDefault">
+                <div class="d-flex justify-content-between">
+                  <span class="badge bg-primary mb-2" *ngIf="addr.isDefault">Default</span>
+                  <button class="btn btn-link text-danger p-0" (click)="deleteAddress(i)"><i class="bi bi-trash"></i></button>
+                </div>
+                <h6 class="fw-bold">{{addr.label}}</h6>
+                <p class="small mb-2">{{addr.detail}}</p>
+                <button class="btn btn-link btn-sm p-0" *ngIf="!addr.isDefault" (click)="setDefault(i)">Set as default</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="section === 'orders'">
+          <h4 class="fw-bold mb-4">Order History</h4>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#ORD-5542</td>
+                  <td>20 Jan 2026</td>
+                  <td><span class="badge bg-warning">In Delivery</span></td>
+                  <td>$150.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

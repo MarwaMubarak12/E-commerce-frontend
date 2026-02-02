@@ -1,0 +1,29 @@
+<div class="card shadow border-0 p-4">
+  <h2 class="fw-bold text-primary mb-4">Customer Orders</h2>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Total Price</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of allOrders">
+          <td>#{{ order._id.substring(0,8) }}</td>
+          <td>{{ order.user?.username || 'Guest' }}</td>
+          <td>{{ order.totalOrderPrice }} EGP</td>
+          <td><span class="badge bg-info">{{ order.status }}</span></td>
+          <td>
+            <select class="form-select form-select-sm" (change)="updateStatus(order._id, $any($event.target).value)">
+              <option *ngFor="let st of orderStatuses" [selected]="st === order.status" [value]="st">{{st}}</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+.card {
+  border-radius: 15px;
+}
+.badge {
+  font-size: 0.85rem;
+  padding: 0.5em 0.8em;
+}
+.table-hover tbody tr:hover {
+  background-color: #f8f9fa;
+}

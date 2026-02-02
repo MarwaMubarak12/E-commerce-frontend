@@ -1,0 +1,46 @@
+<div class="auth-wrapper d-flex align-items-center justify-content-center" style="min-height: 90vh; background: #f8f9fa;">
+  <div class="card border-0 shadow-lg p-4" style="width: 100%; max-width: 450px; border-radius: 20px;">
+    
+    <div class="text-center mb-4">
+      <h2 class="fw-bold">MODU <span class="text-primary">Style</span></h2>
+      <p class="text-muted small">{{ isLoginMode ? 'Login to your account' : 'Create a new MODU account' }}</p>
+    </div>
+
+    <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+      
+      <div class="mb-3" *ngIf="!isLoginMode">
+        <label class="form-label small fw-bold">Username</label>
+        <input type="text" formControlName="username" class="form-control rounded-pill" 
+               [class.is-invalid]="authForm.get('username')?.touched && authForm.get('username')?.invalid">
+        <div class="invalid-feedback ms-2">Username is required.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Email Address</label>
+        <input type="email" formControlName="email" class="form-control rounded-pill"
+               [class.is-invalid]="authForm.get('email')?.touched && authForm.get('email')?.invalid">
+        <div class="invalid-feedback ms-2">Please enter a valid email.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Password</label>
+        <input type="password" formControlName="password" class="form-control rounded-pill"
+               [class.is-invalid]="authForm.get('password')?.touched && authForm.get('password')?.invalid">
+        <div class="invalid-feedback ms-2">Password must be at least 8 characters.</div>
+      </div>
+
+      <button type="submit" class="btn btn-dark w-100 rounded-pill py-2 mt-3 fw-bold shadow-sm">
+        {{ isLoginMode ? 'LOGIN' : 'REGISTER' }}
+      </button>
+
+      <div class="text-center mt-4">
+        <p class="small text-muted">
+          {{ isLoginMode ? "Don't have an account?" : "Already have an account?" }}
+          <a href="javascript:void(0)" (click)="toggleMode()" class="text-primary fw-bold text-decoration-none ms-1">
+            {{ isLoginMode ? 'Create Account' : 'Login Now' }}
+          </a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>

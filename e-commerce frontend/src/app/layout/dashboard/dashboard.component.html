@@ -1,0 +1,193 @@
+<div class="container-fluid my-4">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="list-group shadow-sm fw-bold">
+        <button (click)="changeTab('add')" [class.active]="activeTab === 'add'" class="list-group-item list-group-item-action py-3">
+          <i class="bi bi-plus-circle me-2"></i> Add (Product/Category)
+        </button>
+        <button (click)="changeTab('manage')" [class.active]="activeTab === 'manage'" class="list-group-item list-group-item-action py-3">
+          <i class="bi bi-grid me-2"></i> Manage Inventory
+        </button>
+        <button (click)="changeTab('users')" [class.active]="activeTab === 'users'" class="list-group-item list-group-item-action py-3">
+          <i class="bi bi-people me-2"></i> User Control
+        </button>
+        <button (click)="changeTab('orders')" [class.active]="activeTab === 'orders'" class="list-group-item list-group-item-action py-3">
+          <i class="bi bi-cart-check me-2"></i> Orders Dashboard
+        </button>
+      </div>
+    </div>
+
+    <div class="col-md-9">
+      
+      <div *ngIf="activeTab === 'add'" class="card border-0 shadow-sm p-4">
+        <h4 class="fw-bold mb-4 text-primary border-bottom pb-2">Create New Content</h4>
+        
+        <div class="mb-5 p-3 border rounded bg-light">
+          <h6 class="fw-bold">1. Add Main Category</h6>
+          <div class="input-group">
+            <input type="text" [(ngModel)]="newCat.name" class="form-control" placeholder="Category Name">
+            <button class="btn btn-primary" (click)="saveCategory()">Save Category</button>
+          </div>
+        </div>
+
+        <div class="mb-5 p-3 border rounded bg-light">
+          <h6 class="fw-bold">2. Add Sub-Category</h6>
+          <div class="row g-2">
+            <div class="col-md-5">
+              <select [(ngModel)]="newSub.category" class="form-select">
+                <option value="">Select Parent Category</option>
+                <option *ngFor="let cat of categories" [value]="cat._id">{{cat.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-5">
+              <input type="text" [(ngModel)]="newSub.name" class="form-control" placeholder="Sub-category Name">
+            </div>
+            <div class="col-md-2">
+              <button class="btn btn-primary w-100" (click)="saveSubCategory()">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 border rounded bg-white shadow-sm border-primary">
+          <h6 class="fw-bold">3. Product Specifications</h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="small fw-bold">Product Name</label>
+              <input type="text" [(ngModel)]="productModel.name" class="form-control">
+            </div>
+            <div class="col-md-3">
+              <label class="small fw-bold">Price (EGP)</label>
+              <input type="number" [(ngModel)]="productModel.price" class="form-control">
+            </div>
+            <div class="col-md-3">
+              <label class="small fw-bold">In Stock</label>
+              <input type="number" [(ngModel)]="productModel.countInStock" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="small fw-bold">Select Main Category</label>
+              <select class="form-select" (change)="onParentChange(parent.value)" #parent>
+                <option value="">-- Choose --</option>
+                <option *ngFor="let cat of categories" [value]="cat._id">{{cat.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="small fw-bold">Select Sub-Category</label>
+              <select [(ngModel)]="productModel.category" class="form-select">
+                <option *ngFor="let sub of subCategories" [value]="sub._id">{{sub.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-12">
+              <label class="small fw-bold">Image Link (URL)</label>
+              <input type="text" [(ngModel)]="productModel.imageUrl" class="form-control">
+            </div>
+            <div class="col-12">
+              <label class="small fw-bold">Product Description</label>
+              <textarea [(ngModel)]="productModel.description" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" [(ngModel)]="productModel.isSeasonal" id="seasonal">
+                <label class="form-check-label" for="seasonal">Mark as Seasonal Product</label>
+              </div>
+            </div>
+            <div class="col-12 mt-3">
+              <button class="btn btn-dark w-100 py-2" (click)="saveProduct()">
+                {{ isEditMode ? 'Update Product' : 'Create Product' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="activeTab === 'manage'" class="card border-0 shadow-sm p-4">
+        <h4 class="fw-bold mb-4 border-bottom pb-2">Inventory Management</h4>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th>Thumbnail</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let prod of products">
+                <td><img [src]="prod.imageUrl" width="45" class="rounded shadow-sm"></td>
+                <td>{{prod.name}}</td>
+                <td>{{prod.price}} EGP</td>
+                <td><span class="badge bg-success" *ngIf="prod.countInStock > 0">Active</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-1" (click)="editProduct(prod)"><i class="bi bi-pencil-square"></i></button>
+                  <button class="btn btn-sm btn-outline-danger" (click)="softDeleteProduct(prod._id)"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div *ngIf="activeTab === 'users'" class="card border-0 shadow-sm p-4">
+        <h4 class="fw-bold mb-4 border-bottom pb-2">System Users</h4>
+        <div class="alert alert-danger" *ngIf="!isSuperAdmin()">Access Denied: SuperAdmin permission required.</div>
+        <div class="table-responsive" *ngIf="isSuperAdmin()">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th>User Name</th>
+                <th>Email Address</th>
+                <th>Current Role</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of allUsers">
+                <td>{{user.name}}</td>
+                <td>{{user.email}}</td>
+                <td><span class="badge rounded-pill" [ngClass]="user.role === 'admin' ? 'bg-danger':'bg-dark'">{{user.role}}</span></td>
+                <td>
+                  <button class="btn btn-sm btn-secondary" (click)="toggleRole(user)">Toggle Admin/User</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div *ngIf="activeTab === 'orders'" class="card border-0 shadow-sm p-4">
+        <h4 class="fw-bold mb-4 border-bottom pb-2">Customer Transactions</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead class="bg-light">
+              <tr>
+                <th>Order Ref</th>
+                <th>Customer</th>
+                <th>Total Value</th>
+                <th>Process Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let order of allOrders">
+                <td>#{{order._id.substring(0,8)}}</td>
+                <td>{{order.user?.name || 'Guest'}}</td>
+                <td>{{order.totalPrice}} EGP</td>
+                <td><span class="badge bg-info text-dark">{{order.status}}</span></td>
+                <td>
+                  <select class="form-select form-select-sm" (change)="updateOrderStatus(order._id, $any($event.target).value)">
+                    <option value="pending">Pending</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

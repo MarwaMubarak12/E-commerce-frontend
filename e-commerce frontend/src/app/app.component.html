@@ -1,0 +1,18 @@
+<app-header></app-header>
+
+<main style="min-height: 80vh;">
+  <router-outlet></router-outlet>
+</main>
+
+<app-footer></app-footer>
+<div *ngIf="toastData" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
+  <div class="toast show align-items-center text-white border-0" 
+       [ngClass]="toastData.type === 'success' ? 'bg-success' : 'bg-danger'" role="alert">
+    <div class="d-flex">
+      <div class="toast-body fw-bold">
+        {{ toastData.message }}
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="toastData = null"></button>
+    </div>
+  </div>
+</div>

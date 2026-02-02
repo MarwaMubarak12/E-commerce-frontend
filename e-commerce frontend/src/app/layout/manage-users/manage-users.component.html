@@ -1,0 +1,51 @@
+<div class="container mt-5">
+  <div class="card shadow border-0 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold text-primary">User Management</h2>
+      <button class="btn btn-outline-secondary btn-sm" (click)="loadUsers()">
+        <i class="bi bi-arrow-clockwise"></i> Refresh
+      </button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Current Role</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span class="badge" 
+                    [ngClass]="{'bg-danger': user.role === 'superAdmin', 'bg-warning': user.role === 'admin', 'bg-info': user.role === 'user'}">
+                {{ user.role }}
+              </span>
+            </td>
+            <td class="text-center">
+              <ng-container *ngIf="user.role !== 'superAdmin'">
+                <button class="btn btn-sm btn-outline-dark me-2" (click)="toggleRole(user)">
+                  Change to {{ user.role === 'user' ? 'Admin' : 'User' }}
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="deleteUser(user._id)">
+                  Delete
+                </button>
+              </ng-container>
+              <small *ngIf="user.role === 'superAdmin'" class="text-muted italic">No Actions</small>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="loading" class="text-center my-4">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2">Fetching users...</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-3" routerLink="/home">
+      MODU <span class="text-primary">STYLE</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-4">
+        <li class="nav-item">
+          <a class="nav-link fw-bold" routerLink="/home" routerLinkActive="text-primary">HOME</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-bold" href="#" (click)="scrollToFooter($event)">ABOUT</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3">
+        <button (click)="goToCart()" class="btn btn-outline-dark rounded-pill px-4 position-relative border-2">
+          <i class="bi bi-cart3 me-2"></i>
+          <span class="fw-bold">Cart</span>
+          <span class="badge rounded-pill bg-danger ms-2" *ngIf="cartCount > 0">
+            {{cartCount}}
+          </span>
+        </button>
+
+        <ng-container *ngIf="isLoggedIn">
+          <button *ngIf="role === 'admin' || role === 'superAdmin'" 
+                  (click)="goToDashboard()" 
+                  class="btn btn-danger rounded-pill px-4 fw-bold shadow-sm">
+            DASHBOARD
+          </button>
+
+          <a *ngIf="role === 'user'" routerLink="/profile" class="text-dark text-decoration-none fw-bold small">
+            <i class="bi bi-person-circle fs-5"></i> 
+            {{ userData?.name || 'My Account' }}
+          </a>
+
+          <button (click)="logout()" class="btn btn-sm btn-link text-danger text-decoration-none fw-bold">
+            LOGOUT
+          </button>
+        </ng-container>
+
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/login" class="btn btn-dark rounded-pill px-4">LOGIN</a>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</nav>

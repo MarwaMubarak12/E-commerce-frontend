@@ -1,0 +1,35 @@
+<div class="container my-5">
+  <div *ngIf="showSuccessMessage" class="alert alert-success alert-dismissible fade show shadow-sm border-0 rounded-4 mb-4">
+    <strong>Success!</strong> Product added to your cart.
+    <button type="button" class="btn-close ms-auto" (click)="showSuccessMessage = false"></button>
+  </div>
+<div *ngFor="let product of allProducts">
+   <img [src]="'http://localhost:3000/' + product.image" 
+        class="card-img-top" 
+        (error)="$any($event.target).src = 'assets/images/placeholder.jpg'">
+   <h5>{{ product.name }}</h5>
+</div>
+  <div class="row" *ngIf="allProducts.length > 0; else noData">
+    <div class="col-md-4 col-sm-6 mb-4" *ngFor="let product of allProducts">
+      <app-products 
+          [productData]="product" 
+          (addToCartEvent)="handleAddToCart($event)">
+      </app-products>
+    </div>
+  </div>
+
+  <ng-template #noData>
+    <div class="text-center my-5 py-5">
+      <i class="bi bi-box-seam fs-1 text-muted"></i>
+      <h4 class="mt-3 text-muted">No products found in this category.</h4>
+    </div>
+  </ng-template>
+
+  <nav *ngIf="totalPages > 1" class="d-flex justify-content-center mt-4">
+    <ul class="pagination">
+       <li class="page-item" [class.active]="currentPage === i + 1" *ngFor="let p of [].constructor(totalPages); let i = index">
+         <button class="page-link" (click)="loadData(i + 1)">{{ i + 1 }}</button>
+       </li>
+    </ul>
+  </nav>
+</div>
